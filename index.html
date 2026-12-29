@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسالة حب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose-1: #2b0918;
+      --rose-2: #5c1230;
+      --rose-3: #9e2352;
+      --blush: #ffd6e5;
+      --gold: #f6d38b;
+      --card-bg: rgba(255, 245, 249, 0.11);
+      --card-border: rgba(255, 214, 229, 0.28);
+      --text-main: #fff5f8;
+      --text-soft: #f7cadb;
+      --input-bg: rgba(28, 5, 16, 0.48);
+    }
+
+    body[data-theme="midnight"] {
+      --rose-1: #0b0d1e;
+      --rose-2: #1c193d;
+      --rose-3: #3b285c;
+      --blush: #f3e4ff;
+      --gold: #ffd97d;
+      --card-bg: rgba(235, 225, 255, 0.09);
+      --card-border: rgba(255, 217, 125, 0.3);
+      --text-main: #faf7ff;
+      --text-soft: #d9cdf2;
+      --input-bg: rgba(10, 11, 24, 0.56);
+    }
+
+    body[data-theme="sakura"] {
+      --rose-1: #4a152b;
+      --rose-2: #8c2d56;
+      --rose-3: #cf5c88;
+      --blush: #fff0f6;
+      --gold: #ffe4a3;
+      --card-bg: rgba(255, 245, 250, 0.16);
+      --card-border: rgba(255, 232, 242, 0.38);
+      --text-main: #fff9fc;
+      --text-soft: #ffe0ec;
+      --input-bg: rgba(58, 14, 34, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Tajawal", system-ui, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 110, 165, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(246, 211, 139, 0.22), transparent 50%),
+        linear-gradient(135deg, var(--rose-1), var(--rose-2) 52%, var(--rose-3));
+      background-size: 160% 160%;
+      animation: bgShift 14s ease-in-out infinite alternate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 20%; }
+      100% { background-position: 100% 80%; }
+    }
+
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 194, 217, 0.45);
+      animation: rise linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 120, 170, 0.45));
+    }
+
+    .trail-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 20;
+      font-size: 14px;
+      color: var(--gold);
+      transform: translate(-50%, -50%);
+      animation: sparkFade 0.85s ease-out forwards;
+      text-shadow: 0 0 10px rgba(255, 140, 185, 0.8);
+    }
+
+    @keyframes sparkFade {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -120%) scale(1.4); }
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0) scale(0.8) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-110vh) translateX(35px) scale(1.25) rotate(22deg); opacity: 0; }
+    }
+
+    .container { position: relative; z-index: 1; width: 100%; max-width: 720px; }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 34px 30px;
+      box-shadow: 0 25px 70px rgba(15, 2, 9, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 214, 229, 0.14); border: 1px solid rgba(255, 214, 229, 0.28); color: var(--gold); font-size: 13px;
+    }
+
+    .theme-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .theme-btn { padding: 6px 11px; font-size: 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: var(--text-main); border: 1px solid rgba(255, 214, 229, 0.28); }
+    .theme-btn.active { background: var(--gold); color: #210410; border-color: var(--gold); }
+
+    h1 { margin: 0 0 8px; font-family: "Amiri", serif; font-size: clamp(30px, 5vw, 42px); line-height: 1.2; color: #fff; text-shadow: 0 4px 22px rgba(255, 130, 180, 0.45); }
+    .subtitle { margin: 0 0 24px; color: var(--text-soft); font-size: 15px; line-height: 1.7; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 7px; font-size: 14px; color: var(--blush); font-weight: 500; }
+
+    input, textarea, select {
+      width: 100%; border: 1px solid rgba(255, 214, 229, 0.3); background: var(--input-bg); color: #fff;
+      border-radius: 16px; padding: 13px 15px; font-family: inherit; font-size: 15px; outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(246, 211, 139, 0.2); }
+    textarea { min-height: 140px; resize: vertical; line-height: 1.8; }
+
+    .extras-panel { margin: 14px 0 18px; padding: 16px; border-radius: 20px; background: rgba(18, 3, 10, 0.32); border: 1px solid rgba(255, 214, 229, 0.2); }
+    .extras-title { font-size: 14px; color: var(--gold); font-weight: 700; margin-bottom: 12px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    button { border: none; border-radius: 15px; padding: 13px 20px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s; }
+    button:hover { transform: translateY(-2px); }
+    .btn-primary { flex: 1; min-width: 190px; background: linear-gradient(135deg, #ff6b9d, #e02868 55%, var(--gold)); color: #210410; box-shadow: 0 10px 28px rgba(255, 92, 148, 0.42); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.12); color: var(--text-main); border: 1px solid rgba(255, 214, 229, 0.28); }
+
+    .share-box { margin-top: 22px; padding: 18px; border-radius: 20px; background: rgba(18, 3, 10, 0.55); border: 1px dashed rgba(246, 211, 139, 0.55); }
+    .share-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .share-row input { flex: 1; min-width: 210px; font-size: 13px; direction: ltr; text-align: left; }
+
+    .qr-wrap { margin-top: 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .qr-wrap canvas { background: #fff; padding: 8px; border-radius: 14px; }
+
+    .envelope-gate { text-align: center; padding: 24px 10px; animation: fadeReveal 0.7s ease forwards; }
+    .envelope-box {
+      width: 170px; height: 118px; margin: 18px auto; border-radius: 18px;
+      background: linear-gradient(145deg, #ff7aa8, #b01e56); border: 1px solid rgba(246, 211, 139, 0.7);
+      display: grid; place-items: center; font-size: 46px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4); cursor: pointer; transition: transform 0.3s ease;
+    }
+    .envelope-box:hover { transform: scale(1.05) rotate(-1.5deg); }
+
+    .letter-view { text-align: center; animation: fadeReveal 0.9s ease forwards; }
+    @keyframes fadeReveal { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .seal {
+      width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; font-size: 32px;
+      background: radial-gradient(circle, rgba(255, 138, 182, 0.4), rgba(140, 18, 66, 0.6));
+      border: 1px solid rgba(246, 211, 139, 0.65); box-shadow: 0 0 32px rgba(255, 107, 157, 0.5); animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+    .to-line { font-size: 18px; color: var(--gold); margin-bottom: 6px; }
+    .counter-pill { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(246, 211, 139, 0.45); color: var(--gold); font-size: 13px; }
+
+    .letter-paper {
+      margin: 20px 0 24px; padding: 30px 26px; border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 248, 251, 0.14), rgba(255, 224, 236, 0.06));
+      border: 1px solid rgba(255, 214, 229, 0.35); position: relative;
+    }
+    .letter-paper::before, .letter-paper::after { content: "✦"; position: absolute; color: var(--gold); font-size: 18px; opacity: 0.85; }
+    .letter-paper::before { top: 12px; right: 16px; }
+    .letter-paper::after { bottom: 12px; left: 16px; }
+
+    .letter-text { font-family: "Amiri", serif; font-size: clamp(22px, 3.8vw, 30px); line-height: 2; color: #fff; white-space: pre-wrap; margin: 0; text-shadow: 0 2px 16px rgba(255, 150, 190, 0.35); }
+    .cursor-blink { display: inline-block; color: var(--gold); animation: blink 0.8s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .media-box { margin-top: 20px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(246, 211, 139, 0.4); background: #000; padding: 10px; }
+    .media-box img { max-width: 100%; max-height: 360px; border-radius: 12px; display: block; margin: 0 auto; }
+    .number-art-box { margin: 0; font-family: "Courier New", Consolas, monospace; font-size: 7px; line-height: 1.05; letter-spacing: 0.08em; color: #00ff88; white-space: pre; overflow: auto; text-align: center; }
+
+    .from-line { margin-top: 18px; font-family: "Amiri", serif; font-size: 21px; color: var(--blush); }
+
+    .question-box { margin: 0 0 20px; padding: 18px; border-radius: 20px; background: rgba(18, 3, 10, 0.42); border: 1px solid rgba(255, 214, 229, 0.25); position: relative; min-height: 120px; }
+    .playful-arena { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 12px; position: relative; min-height: 54px; }
+
+    .read-note { font-size: 12px; color: var(--text-soft); margin-top: 12px; }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: rgba(33, 5, 16, 0.92); color: var(--gold); border: 1px solid rgba(246, 211, 139, 0.5);
+      padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 30; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body data-theme="rose">
+  <div class="hearts-layer" id="heartsLayer" aria-hidden="true"></div>
+
+  <main class="container">
+    <section class="card" id="editorSection">
+      <div class="top-bar">
+        <div class="badge">♡ مساحة حب خاصة</div>
+        <div class="theme-pills" aria-label="تبديل الأجواء">
+          <button type="button" class="theme-btn active" data-theme-choice="rose">Velvet Rose</button>
+          <button type="button" class="theme-btn" data-theme-choice="midnight">Midnight Gold</button>
+          <button type="button" class="theme-btn" data-theme-choice="sakura">Sakura Pink</button>
+        </div>
+      </div>
+
+      <h1>اكتب رسالتك بحب</h1>
+      <p class="subtitle">
+        عمر سميتك وسمية الشخص اللي عزيز عليك، كتب الرسالة، ودير <strong>حفظ</strong> باش يخرج ليك رابط وكود تقدر تصيفطهم ليه.
+      </p>
+
+      <form id="loveForm">
+        <div class="grid-2">
+          <div class="field">
+            <label for="senderName">سميتك (المرسل)</label>
+            <input id="senderName" type="text" required placeholder="مثلاً: يوسف" />
+          </div>
+          <div class="field">
+            <label for="receiverName">سميتو / سميتها (المرسل إليه)</label>
+            <input id="receiverName" type="text" required placeholder="مثلاً: سلمى" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="loveMessage">رسالة الحب</label>
+          <textarea id="loveMessage" required placeholder="كتب داكشي اللي فقلبك..."></textarea>
+        </div>
+
+        <div class="extras-panel">
+          <div class="extras-title">لمسات إضافية (اختيارية)</div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="startDate">تاريخ البداية (لعداد الأيام)</label>
+              <input id="startDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="questionText">سؤال ختامي تفاعلي</label>
+              <input id="questionText" type="text" placeholder="مثلاً: واش نتلاقاو هاد الويكاند؟" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="pinCode">رمز سري (PIN اختياري)</label>
+              <input id="pinCode" type="text" maxlength="8" placeholder="مثلاً: 1402" />
+            </div>
+            <div class="field">
+              <label for="pinHint">تلميح قبل فتح الرسالة</label>
+              <input id="pinHint" type="text" placeholder="مثلاً: تاريخ أول لقاء" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="photoInput">صورة مشتركة (مضغوطة تلقائياً)</label>
+              <input id="photoInput" type="file" accept="image/*" />
+            </div>
+            <div class="field">
+              <label for="mediaMode">طريقة عرض الصورة</label>
+              <select id="mediaMode">
+                <option value="photo">صورة عادية</option>
+                <option value="numbers">تحويل إلى فن الأرقام (Number Art)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="audioUrl">رابط مقطوعة بيانو / أغنية (MP3 اختياري)</label>
+              <input id="audioUrl" type="url" placeholder="https://example.com/mariage-damour.mp3" />
+            </div>
+            <div class="field">
+              <label for="audioFile">أو اختر ملف صوتي من جهازك</label>
+              <input id="audioFile" type="file" accept="audio/*" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="songEmbedUrl">رابط YouTube (اختياري لأغنية مشهورة)</label>
+            <input id="songEmbedUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">حفظ وتوليد الرابط والكود</button>
+          <button type="button" class="btn-ghost" id="openCodeModalBtn">فتح رسالة بكود</button>
+          <button type="button" class="btn-ghost" id="musicToggleBtn">♪ Mariage d'Amour</button>
+        </div>
+      </form>
+
+      <div class="share-box" id="shareBox" hidden>
+        <div style="color: var(--gold); font-weight: 700;">تفظات الرسالة بنجاح ✓</div>
+        <div class="share-row">
+          <input id="shareLink" type="text" readonly />
+          <button type="button" class="btn-ghost" id="copyLinkBtn">نسخ الرابط</button>
+        </div>
+        <div class="share-row">
+          <input id="shareCode" type="text" readonly />
+          <button type="button" class="btn-ghost" id="copyCodeBtn">نسخ الكود</button>
+          <button type="button" class="btn-ghost" id="previewBtn">معاينة كالمستلم</button>
+        </div>
+        <div class="qr-wrap">
+          <canvas id="qrCanvas" width="128" height="128" aria-label="رمز QR للرابط"></canvas>
+          <div style="font-size: 13px; color: var(--text-soft); max-width: 340px;">
+            امسح رمز QR بالهاتف لفتح الرسالة مباشرة. ملاحظة: الحفظ والفتح يعملان محلياً في المتصفح بدون خادم خارجي.
+          </div>
+        </div>
+      </div>
+
+      <div class="share-box" id="codeBox" hidden>
+        <label for="pasteCodeInput" style="margin-bottom: 6px;">لصق الكود هنا باش تفتح الرسالة:</label>
+        <div class="share-row">
+          <input id="pasteCodeInput" type="text" placeholder="LOVE-..." />
+          <button type="button" class="btn-primary" id="openFromCodeBtn">فتح</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card envelope-gate" id="envelopeSection" hidden>
+      <div class="badge">✉ وصلتك رسالة خاصة</div>
+      <h1 id="envHeading">رسالة تنتظرك</h1>
+      <p class="subtitle" id="envHintText"></p>
+      <div class="envelope-box" id="openEnvelopeBtn" role="button" tabindex="0" aria-label="افتح الرسالة">✉</div>
+      <div id="pinGateBox" hidden style="max-width: 300px; margin: 12px auto 0;">
+        <div class="field">
+          <input id="unlockPinInput" type="password" placeholder="أدخل الرمز السري (PIN)" />
+        </div>
+        <button type="button" class="btn-primary" id="unlockPinBtn">تأكيد وفتح الرسالة</button>
+      </div>
+    </section>
+
+    <section class="card letter-view" id="viewerSection" hidden>
+      <div class="top-bar" style="justify-content: center;">
+        <div class="theme-pills">
+          <button type="button" class="theme-btn active" data-theme-choice="rose">Velvet Rose</button>
+          <button type="button" class="theme-btn" data-theme-choice="midnight">Midnight Gold</button>
+          <button type="button" class="theme-btn" data-theme-choice="sakura">Sakura Pink</button>
+        </div>
+      </div>
+
+      <div class="seal" id="heartSeal">♥</div>
+      <div class="to-line" id="viewTo"></div>
+      <h1 id="viewTitle">رسالة خاصة لك</h1>
+      <div class="counter-pill" id="daysCounter" hidden></div>
+
+      <div class="letter-paper">
+        <p class="letter-text"><span id="viewMessage"></span><span class="cursor-blink" id="typeCursor">|</span></p>
+        <div class="media-box" id="viewMediaBox" hidden></div>
+        <div class="from-line" id="viewFrom"></div>
+      </div>
+
+      <div class="extras-panel" id="audioPlayerBox" hidden style="margin-top: 14px;">
+        <audio id="loveAudio" controls preload="metadata" style="width: 100%;"></audio>
+        <div id="ytEmbedWrap" hidden style="margin-top: 12px; border-radius: 14px; overflow: hidden;"></div>
+      </div>
+
+      <div class="question-box" id="questionBox" hidden>
+        <div id="questionLabel" style="font-size: 18px; color: var(--gold); font-weight: 700;"></div>
+        <div class="playful-arena" id="playfulArena">
+          <button type="button" class="btn-primary" id="yesAnswerBtn">نعم ♥</button>
+          <button type="button" class="btn-ghost" id="noAnswerBtn">لا</button>
+        </div>
+      </div>
+
+      <div class="actions" style="justify-content: center;">
+        <button type="button" class="btn-primary" id="sendLoveBackBtn">صيفط قلب وردّ الحب ♥</button>
+        <button type="button" class="btn-ghost" id="viewerMusicBtn">♪ Mariage d'Amour</button>
+        <button type="button" class="btn-ghost" id="createNewBtn">صاوب رسالة جديدة</button>
+      </div>
+      <div class="read-note" id="readReceiptNote"></div>
+    </section>
+  </main>
+
+  <canvas id="compressCanvas" hidden></canvas>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // حط هنا رابط MP3 مرخص/مرفوع عندك لـ Mariage d'Amour إذا بغيت يشتغل بلا ما تعمر الفورم
+    const DEFAULT_PIANO_AUDIO_URL = "";
+    // رابط YouTube احتياطي لـ Mariage d'Amour إذا ما حطيتش MP3
+    const DEFAULT_PIANO_YOUTUBE = "https://www.youtube.com/watch?v=EFJ7kDva7JE";
+
+    const editorSection = document.getElementById("editorSection");
+    const envelopeSection = document.getElementById("envelopeSection");
+    const viewerSection = document.getElementById("viewerSection");
+    const loveForm = document.getElementById("loveForm");
+    const shareBox = document.getElementById("shareBox");
+    const shareLink = document.getElementById("shareLink");
+    const shareCode = document.getElementById("shareCode");
+    const codeBox = document.getElementById("codeBox");
+    const toast = document.getElementById("toast");
+    const photoInput = document.getElementById("photoInput");
+    const audioFileInput = document.getElementById("audioFile");
+    const loveAudioEl = document.getElementById("loveAudio");
+    const audioPlayerBox = document.getElementById("audioPlayerBox");
+    const ytEmbedWrap = document.getElementById("ytEmbedWrap");
+
+    let currentPayload = null;
+    let compressedPhotoData = "";
+    let uploadedAudioData = "";
+    let typewriterTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function applyTheme(theme) {
+      document.body.dataset.theme = theme;
+      document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.themeChoice === theme);
+      });
+    }
+
+    document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.themeChoice));
+    });
+
+    function encodePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodePayload(token) {
+      const clean = token.replace(/^LOVE-/, "").replace(/-/g, "+").replace(/_/g, "/");
+      const pad = clean.length % 4 ? "=".repeat(4 - (clean.length % 4)) : "";
+      const bin = atob(clean + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function buildUrl(token) {
+      return `${location.origin}${location.pathname}#love=${token}`;
+    }
+
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) { compressedPhotoData = ""; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.getElementById("compressCanvas");
+          const maxSide = 320;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          compressedPhotoData = canvas.toDataURL("image/jpeg", 0.65);
+          showToast("تم ضغط الصورة بنجاح ✓");
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    audioFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) { uploadedAudioData = ""; return; }
+      if (file.size > 1.8 * 1024 * 1024) {
+        showToast("الملف كبير شوية؛ يُفضّل رابط MP3 أو YouTube باش ما يطوالش الرابط");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedAudioData = reader.result;
+        showToast("تم إرفاق المقطوعة الصوتية ✓");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function toYouTubeEmbed(url) {
+      if (!url) return "";
+      const m = url.match(/(?:youtu\.be\/|v=|\/embed\/)([A-Za-z0-9_-]{6,})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+    }
+
+    function setupAudioForLetter(data) {
+      loveAudioEl.pause();
+      loveAudioEl.removeAttribute("src");
+      ytEmbedWrap.innerHTML = "";
+      ytEmbedWrap.hidden = true;
+      audioPlayerBox.hidden = true;
+
+      const src = data.audioData || data.audioUrl || DEFAULT_PIANO_AUDIO_URL;
+      const ytEmbed = toYouTubeEmbed(data.songEmbedUrl || (!src ? DEFAULT_PIANO_YOUTUBE : ""));
+
+      if (src) {
+        loveAudioEl.src = src;
+        audioPlayerBox.hidden = false;
+        loveAudioEl.play().catch(() => {});
+        return;
+      }
+
+      if (ytEmbed) {
+        ytEmbedWrap.innerHTML = `<iframe width="100%" height="210" src="${ytEmbed}" title="Mariage d'Amour" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        ytEmbedWrap.hidden = false;
+        audioPlayerBox.hidden = false;
+      }
+    }
+
+    function toggleMusic() {
+      const labels = document.querySelectorAll("#musicToggleBtn, #viewerMusicBtn");
+      const customSrc = (currentPayload && (currentPayload.audioData || currentPayload.audioUrl)) || DEFAULT_PIANO_AUDIO_URL;
+
+      if (customSrc) {
+        if (!loveAudioEl.src) loveAudioEl.src = customSrc;
+        audioPlayerBox.hidden = false;
+        if (loveAudioEl.paused) {
+          loveAudioEl.play().catch(() => {});
+          labels.forEach((b) => (b.textContent = "❚❚ إيقاف الموسيقى"));
+          showToast("تشغيل البيانو الحقيقي ♪");
+        } else {
+          loveAudioEl.pause();
+          labels.forEach((b) => (b.textContent = "♪ Mariage d'Amour"));
+          showToast("تم إيقاف الموسيقى");
+        }
+        return;
+      }
+
+      const ytUrl = (currentPayload && currentPayload.songEmbedUrl) || DEFAULT_PIANO_YOUTUBE;
+      const embed = toYouTubeEmbed(ytUrl);
+      audioPlayerBox.hidden = false;
+      ytEmbedWrap.hidden = false;
+      if (!ytEmbedWrap.innerHTML && embed) {
+        ytEmbedWrap.innerHTML = `<iframe width="100%" height="210" src="${embed}" title="Mariage d'Amour" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        showToast("تم فتح مشغّل Mariage d'Amour ♪");
+      } else {
+        ytEmbedWrap.innerHTML = "";
+        ytEmbedWrap.hidden = true;
+        audioPlayerBox.hidden = true;
+        showToast("تم إغلاق المشغّل");
+      }
+    }
+
+    document.getElementById("musicToggleBtn").addEventListener("click", toggleMusic);
+    document.getElementById("viewerMusicBtn").addEventListener("click", toggleMusic);
+
+    function buildNumberArtFromDataUrl(dataUrl, cols = 68) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const rows = Math.max(12, Math.round((img.height / img.width) * cols * 0.55));
+          const canvas = document.getElementById("compressCanvas");
+          canvas.width = cols;
+          canvas.height = rows;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, cols, rows);
+          const { data } = ctx.getImageData(0, 0, cols, rows);
+          const digits = "0123456789";
+          let art = "";
+          for (let y = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++) {
+              const i = (y * cols + x) * 4;
+              const b = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) * (data[i + 3] / 255);
+              art += digits[Math.min(digits.length - 1, Math.floor((b / 255) * digits.length))];
+            }
+            art += "\n";
+          }
+          resolve(art);
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    function drawQrFallback(text) {
+      const canvas = document.getElementById("qrCanvas");
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+
+      const cells = 21;
+      const cell = Math.floor(size / cells);
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      ctx.fillStyle = "#1b0610";
+      const drawFinder = (gx, gy) => {
+        ctx.fillRect(gx * cell, gy * cell, cell * 7, cell * 7);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect((gx + 1) * cell, (gy + 1) * cell, cell * 5, cell * 5);
+        ctx.fillStyle = "#1b0610";
+        ctx.fillRect((gx + 2) * cell, (gy + 2) * cell, cell * 3, cell * 3);
+      };
+      drawFinder(0, 0); drawFinder(cells - 7, 0); drawFinder(0, cells - 7);
+
+      for (let y = 0; y < cells; y++) {
+        for (let x = 0; x < cells; x++) {
+          const inFinder = (x < 8 && y < 8) || (x >= cells - 8 && y < 8) || (x < 8 && y >= cells - 8);
+          if (inFinder) continue;
+          const bit = ((hash >>> ((x + y) % 24)) ^ (x * 31 + y * 17 + text.length)) & 1;
+          if (bit) ctx.fillRect(x * cell, y * cell, cell, cell);
+        }
+      }
+    }
+
+    function formatDaysCounter(startDateStr) {
+      const el = document.getElementById("daysCounter");
+      if (!startDateStr) { el.hidden = true; return; }
+      const start = new Date(startDateStr + "T00:00:00");
+      if (Number.isNaN(start.getTime())) { el.hidden = true; return; }
+      const days = Math.floor(Math.max(0, Date.now() - start.getTime()) / (1000 * 60 * 60 * 24));
+      el.textContent = `معاً منذ ${days} يوم ♥`;
+      el.hidden = false;
+    }
+
+    function typewriteText(element, text) {
+      clearInterval(typewriterTimer);
+      element.textContent = "";
+      const cursor = document.getElementById("typeCursor");
+      cursor.style.display = "inline-block";
+      let idx = 0;
+      typewriterTimer = setInterval(() => {
+        element.textContent += text.charAt(idx);
+        idx++;
+        if (idx >= text.length) {
+          clearInterval(typewriterTimer);
+          setTimeout(() => { cursor.style.display = "none"; }, 1800);
+        }
+      }, 28);
+    }
+
+    async function renderLetter(data) {
+      currentPayload = data;
+      if (data.theme) applyTheme(data.theme);
+
+      document.getElementById("viewTo").textContent = `إلى ${data.to} ♡`;
+      document.getElementById("viewFrom").textContent = `بكل حب، ${data.from}`;
+      formatDaysCounter(data.startDate);
+
+      const mediaBox = document.getElementById("viewMediaBox");
+      mediaBox.innerHTML = "";
+      mediaBox.hidden = true;
+
+      if (data.photo) {
+        mediaBox.hidden = false;
+        if (data.mediaMode === "numbers") {
+          const pre = document.createElement("pre");
+          pre.className = "number-art-box";
+          pre.textContent = await buildNumberArtFromDataUrl(data.photo);
+          mediaBox.appendChild(pre);
+        } else {
+          const img = document.createElement("img");
+          img.src = data.photo;
+          img.alt = "صورة مشتركة";
+          mediaBox.appendChild(img);
+        }
+      }
+
+      const qBox = document.getElementById("questionBox");
+      if (data.question) {
+        document.getElementById("questionLabel").textContent = data.question;
+        qBox.hidden = false;
+      } else {
+        qBox.hidden = true;
+      }
+
+      const readKey = `love_read_${btoa(unescape(encodeURIComponent(data.from + data.to + data.t))).slice(0, 16)}`;
+      const prevRead = localStorage.getItem(readKey);
+      const nowStr = new Date().toLocaleString("ar-MA");
+      if (!prevRead) localStorage.setItem(readKey, nowStr);
+      document.getElementById("readReceiptNote").textContent =
+        `حالة الفتح على هذا الجهاز: فُتحت أول مرة في ${prevRead || nowStr} (محلياً بدون خادم).`;
+
+      editorSection.hidden = true;
+      envelopeSection.hidden = true;
+      viewerSection.hidden = false;
+      setupAudioForLetter(data);
+      typewriteText(document.getElementById("viewMessage"), data.msg);
+      spawnBurstHearts(18);
+    }
+
+    function openEnvelopeGate(data) {
+      currentPayload = data;
+      if (data.theme) applyTheme(data.theme);
+      editorSection.hidden = true;
+      viewerSection.hidden = true;
+      envelopeSection.hidden = false;
+
+      document.getElementById("envHeading").textContent = `رسالة من ${data.from} إلى ${data.to}`;
+      const pinGateBox = document.getElementById("pinGateBox");
+      const hintText = document.getElementById("envHintText");
+
+      if (data.pin) {
+        pinGateBox.hidden = false;
+        hintText.textContent = data.pinHint ? `تلميح: ${data.pinHint}` : "هذه الرسالة محمية برمز سري (PIN).";
+      } else {
+        pinGateBox.hidden = true;
+        hintText.textContent = "اضغط على الظرف لفتح الرسالة بحركة رومانسية.";
+      }
+    }
+
+    document.getElementById("openEnvelopeBtn").addEventListener("click", () => {
+      if (!currentPayload) return;
+      if (currentPayload.pin) {
+        document.getElementById("unlockPinInput").focus();
+        showToast("أدخل الرمز السري أولاً");
+        return;
+      }
+      renderLetter(currentPayload);
+    });
+
+    document.getElementById("unlockPinBtn").addEventListener("click", () => {
+      const entered = document.getElementById("unlockPinInput").value.trim();
+      if (currentPayload && entered === currentPayload.pin) {
+        renderLetter(currentPayload);
+      } else {
+        showToast("الرمز السري غير صحيح");
+      }
+    });
+
+    loveForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = {
+        from: document.getElementById("senderName").value.trim(),
+        to: document.getElementById("receiverName").value.trim(),
+        msg: document.getElementById("loveMessage").value.trim(),
+        startDate: document.getElementById("startDate").value,
+        question: document.getElementById("questionText").value.trim(),
+        pin: document.getElementById("pinCode").value.trim(),
+        pinHint: document.getElementById("pinHint").value.trim(),
+        photo: compressedPhotoData,
+        mediaMode: document.getElementById("mediaMode").value,
+        audioUrl: document.getElementById("audioUrl").value.trim(),
+        audioData: uploadedAudioData,
+        songEmbedUrl: document.getElementById("songEmbedUrl").value.trim(),
+        theme: document.body.dataset.theme || "rose",
+        t: Date.now()
+      };
+
+      const token = encodePayload(data);
+      const code = `LOVE-${token}`;
+      const url = buildUrl(token);
+
+      currentPayload = data;
+      shareLink.value = url;
+      shareCode.value = code;
+      shareBox.hidden = false;
+      drawQrFallback(url);
+      location.hash = `love=${token}`;
+      showToast("تولّد الرابط والكود بنجاح");
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(shareLink.value);
+      showToast("تنسخ الرابط ✓");
+    });
+
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(shareCode.value);
+      showToast("تنسخ الكود ✓");
+    });
+
+    document.getElementById("previewBtn").addEventListener("click", () => {
+      if (currentPayload) renderLetter(currentPayload);
+    });
+
+    document.getElementById("openCodeModalBtn").addEventListener("click", () => {
+      codeBox.hidden = !codeBox.hidden;
+    });
+
+    document.getElementById("openFromCodeBtn").addEventListener("click", () => {
+      const val = document.getElementById("pasteCodeInput").value.trim();
+      if (!val) return;
+      try {
+        const data = decodePayload(val);
+        if (!data.msg || !data.from || !data.to) throw new Error();
+        location.hash = `love=${val.replace(/^LOVE-/, "")}`;
+        openEnvelopeGate(data);
+      } catch {
+        showToast("الكود غير صالح");
+      }
+    });
+
+    const noBtn = document.getElementById("noAnswerBtn");
+    const dodgeNoButton = () => {
+      const dx = (Math.random() - 0.5) * 190;
+      const dy = (Math.random() - 0.5) * 65;
+      noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+    };
+    noBtn.addEventListener("mouseenter", dodgeNoButton);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); dodgeNoButton(); }, { passive: false });
+
+    document.getElementById("yesAnswerBtn").addEventListener("click", () => {
+      spawnBurstHearts(36);
+      showToast("يا سلام! أحلى جواب ♥");
+    });
+
+    document.getElementById("createNewBtn").addEventListener("click", () => {
+      clearInterval(typewriterTimer);
+      loveAudioEl.pause();
+      history.replaceState(null, "", location.pathname + location.search);
+      viewerSection.hidden = true;
+      envelopeSection.hidden = true;
+      editorSection.hidden = false;
+    });
+
+    document.getElementById("sendLoveBackBtn").addEventListener("click", () => {
+      spawnBurstHearts(28);
+      showToast("وصل قلبك ♥");
+    });
+
+    function spawnBackgroundHearts() {
+      const layer = document.getElementById("heartsLayer");
+      const glyphs = ["♥", "♡", "❤", "✦"];
+      for (let i = 0; i < 22; i++) {
+        const el = document.createElement("span");
+        el.className = "floating-heart";
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.fontSize = `${14 + Math.random() * 22}px`;
+        el.style.animationDuration = `${8 + Math.random() * 10}s`;
+        el.style.animationDelay = `${-Math.random() * 14}s`;
+        layer.appendChild(el);
+      }
+    }
+
+    function spawnBurstHearts(count) {
+      const layer = document.getElementById("heartsLayer");
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "floating-heart";
+        el.textContent = "♥";
+        el.style.left = `${20 + Math.random() * 60}%`;
+        el.style.color = "rgba(255, 110, 165, 0.9)";
+        el.style.fontSize = `${18 + Math.random() * 20}px`;
+        el.style.animationDuration = `${2.6 + Math.random() * 2.2}s`;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 5000);
+      }
+    }
+
+    let lastSpark = 0;
+    const spawnTrail = (x, y) => {
+      const now = Date.now();
+      if (now - lastSpark < 70) return;
+      lastSpark = now;
+      const spark = document.createElement("span");
+      spark.className = "trail-spark";
+      spark.textContent = Math.random() > 0.5 ? "♥" : "✦";
+      spark.style.left = `${x}px`;
+      spark.style.top = `${y}px`;
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 850);
+    };
+    window.addEventListener("mousemove", (e) => spawnTrail(e.clientX, e.clientY));
+    window.addEventListener("touchmove", (e) => {
+      const t = e.touches[0];
+      if (t) spawnTrail(t.clientX, t.clientY);
+    }, { passive: true });
+
+    function checkHashOnLoad() {
+      const match = (location.hash || "").match(/love=([^&]+)/);
+      if (!match) return;
+      try {
+        const data = decodePayload(match[1]);
+        if (data.msg && data.from && data.to) openEnvelopeGate(data);
+      } catch {}
+    }
+
+    spawnBackgroundHearts();
+    checkHashOnLoad();
+  </script>
+</body>
+</html>
